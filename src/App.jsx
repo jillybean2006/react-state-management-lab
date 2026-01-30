@@ -1,20 +1,13 @@
+import { useState } from "react";
 
 
 const App = () => {
 
-  return (
-    <h1>Hello world!</h1>
-  );
-}
 
 
-
-function App = ()  => {
-const [team, setTeam] = useState([]);
-const [money, setMoney] = useState(100);
-const [zombieFighters, setZombieFighters] = useState 
-
-  [
+  const [team, setTeam] = useState([]);
+  const [money, setMoney] = useState(100);
+  const [ZombieFighters, setZombieFighters] = useState([
   {
     id: 1,
     name: 'Survivor',
@@ -95,13 +88,86 @@ const [zombieFighters, setZombieFighters] = useState
     agility: 6,
     img: 'https://pages.git.generalassemb.ly/modular-curriculum-all-courses/react-state-management-lab/assets/e41f26.png',
   },
-}
+]);
 
-]
+function handleAddFighter(fighter) {
+  
+  if (money < fighter.price) {
+    console.log("Not enough money");
+    return;
+  }
+
+  setTeam([...team, fighter]);
+
+  const updatedFighters = ZombieFighters.filter((f) => f.id !== fighter.id);
+  setZombieFighters(updatedFighters);
+
+  setMoney(money - fighter.price); }
+
+
+
+function handleRemoveFighter(fighter) {
+  
+
+  const updatedTeam = team.filter((f) => f.id !== fighter.id);
+  setTeam(updatedTeam);
+
+  setZombieFighters([...ZombieFighters, fighter]);
+
+  setMoney(money + fighter.price); }
 
 
 
 
 
 
-export default App
+  const totalStrength = team.reduce((sum, fighter) => sum + fighter.strength, 0);
+  const totalAgility = team.reduce((sum, fighter) => sum + fighter.agility, 0);
+
+
+
+return (
+  <div>
+    <h1>Hello world!</h1>
+
+    <h2>Money: {money}</h2>
+    
+    <h2>Available Fighters</h2>
+    <ul>
+      {ZombieFighters.map((fighter) => (
+        <li key={fighter.id}>
+          <img src={fighter.img} alt={fighter.name} width="80" />
+          <p>{fighter.name}</p>
+          <p>Price: {fighter.price}</p>
+          <p>Strength: {fighter.strength}</p>
+          <p>Agility: {fighter.agility}</p>
+          <button onClick={() => handleAddFighter(fighter)}>Add</button>
+          </li>
+        ))}
+      
+    </ul>
+
+
+    <h2>Your Team</h2>
+    <h3>Total Strength: {totalStrength}</h3>
+    <h3>Total Agility: {totalAgility}</h3>
+
+    {team.length === 0 ? (
+      <p>Pick your team members</p> ) : (
+        <ul>
+          {team.map((fighter) => (
+            <li> key={fighter.id}>
+            <img src={fighter.img} alt={fighter.name} width="80" />
+             <p>{fighter.name}</p>
+          <p>Price: {fighter.price}</p>
+          <p>Strength: {fighter.strength}</p>
+          <p>Agility: {fighter.agility}</p>
+          <button onClick={() => hadleRemoveFighter(fighter)}>Remove</button>
+          </li>
+        ))}
+        </ul>
+      )}
+      </div>
+);
+};
+export default App;
